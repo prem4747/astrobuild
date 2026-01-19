@@ -1,0 +1,68 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const { slug } = Astro.params;
+
+const details: Record<string, { title: string; intro: string; bullets: string[] }> = {
+  strategy: {
+    title: "Strategy & Advisory",
+    intro: "Roadmaps, architecture guidance, and leadership decision support.",
+    bullets: ["Architecture review", "Technical roadmap", "Risk & dependency mapping", "Prioritization + planning"],
+  },
+  delivery: {
+    title: "Delivery Acceleration",
+    intro: "Plan and execute delivery with clear milestones and fast feedback loops.",
+    bullets: ["Scope + milestone plan", "Sprint support", "Release management", "Stakeholder comms"],
+  },
+  enablement: {
+    title: "Engineering Enablement",
+    intro: "Improve DX and reliability so your team can move faster over time.",
+    bullets: ["CI/CD improvements", "Observability baseline", "Performance tuning", "Runbooks & docs"],
+  },
+  "cloud-devops": {
+    title: "Cloud & DevOps",
+    intro: "Cloud architecture and automation for scalable delivery.",
+    bullets: ["Cloud review", "Cost optimization", "Infra automation", "Kubernetes support"],
+  },
+  security: {
+    title: "Security Reviews",
+    intro: "Practical secure design and remediation plans.",
+    bullets: ["Threat modeling", "Secure architecture review", "Priority fixes", "Security checklist"],
+  },
+  ai: {
+    title: "AI Product Support",
+    intro: "Ship AI features safely with evaluation, architecture patterns, and guardrails.",
+    bullets: ["Model/provider evaluation", "Prompt + retrieval patterns", "Safety + monitoring", "Rollout plan"],
+  },
+};
+
+const d = details[String(slug)] ?? {
+  title: "Service",
+  intro: "Service details coming soon.",
+  bullets: ["Discovery", "Plan", "Execution", "Handoff"],
+};
+---
+
+<SiteLayout title={`${d.title} — Your Consultancy`}>
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <a class="text-sm opacity-70 hover:underline" href="/services">← Back to services</a>
+    <h1 class="mt-4 text-4xl font-bold">{d.title}</h1>
+    <p class="mt-3 max-w-3xl text-lg opacity-80">{d.intro}</p>
+
+    <div class="mt-10 rounded-3xl border border-black/10 p-8">
+      <div class="text-xl font-semibold">What’s included</div>
+      <ul class="mt-4 list-disc pl-5 text-sm opacity-80">
+        {d.bullets.map((b) => <li>{b}</li>)}
+      </ul>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="rounded-xl bg-black px-5 py-3 text-white hover:opacity-90" href="/contact">
+          Book Free Intro Call
+        </a>
+        <a class="rounded-xl border border-black/20 px-5 py-3 hover:bg-black/5" href="/case-studies">
+          See outcomes
+        </a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

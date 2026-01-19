@@ -1,0 +1,51 @@
+---
+import { SITE } from "../../data/site";
+---
+
+<section class="mx-auto max-w-6xl px-6 py-12">
+  <div class="rounded-3xl border border-black/10 p-10">
+    <h2 class="text-3xl font-bold">Fill Details</h2>
+    <p class="mt-2 opacity-80">
+      Tell us what you’re working on. We’ll reply within 1–2 business days.
+    </p>
+
+    <!-- Replace action with Formspree / Getform / your endpoint -->
+    <form class="mt-8 grid gap-4 md:grid-cols-2" method="post" action="https://formspree.io/f/YOUR_FORM_ID">
+      <label class="grid gap-2">
+        <span class="text-sm font-medium">Name</span>
+        <input class="rounded-xl border border-black/20 px-4 py-3" name="name" required />
+      </label>
+
+      <label class="grid gap-2">
+        <span class="text-sm font-medium">Email</span>
+        <input class="rounded-xl border border-black/20 px-4 py-3" type="email" name="email" required />
+      </label>
+
+      <label class="grid gap-2 md:col-span-2">
+        <span class="text-sm font-medium">Service</span>
+        <select class="rounded-xl border border-black/20 px-4 py-3" name="service">
+          <option>Strategy & Advisory</option>
+          <option>Delivery Acceleration</option>
+          <option>Engineering Enablement</option>
+          <option>Cloud & DevOps</option>
+          <option>Security Reviews</option>
+          <option>AI Product Support</option>
+        </select>
+      </label>
+
+      <label class="grid gap-2 md:col-span-2">
+        <span class="text-sm font-medium">Message</span>
+        <textarea class="min-h-[140px] rounded-xl border border-black/20 px-4 py-3" name="message" required></textarea>
+      </label>
+
+      <div class="md:col-span-2 flex flex-wrap gap-3">
+        <button class="rounded-xl bg-black px-5 py-3 text-white hover:opacity-90" type="submit">
+          Submit
+        </button>
+        <a class="rounded-xl border border-black/20 px-5 py-3 hover:bg-black/5" href={SITE.whatsappHref} target="_blank" rel="noreferrer">
+          Chat on WhatsApp
+        </a>
+      </div>
+    </form>
+  </div>
+</section>

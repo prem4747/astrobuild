@@ -1,0 +1,26 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { HOME } from "../../data/site";
+const cards = HOME.popular.cards;
+---
+
+<SiteLayout title="Services — Your Consultancy">
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <h1 class="text-4xl font-bold">Services</h1>
+    <p class="mt-3 max-w-3xl opacity-80">
+      Choose a service to see what’s included and how we typically structure engagements.
+    </p>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {cards.map((c) => (
+        <div class="rounded-3xl border border-black/10 p-6">
+          <div class="text-xl font-semibold">{c.title}</div>
+          <p class="mt-2 text-sm opacity-80">{c.body}</p>
+          <a class="mt-5 inline-block rounded-xl border border-black/20 px-4 py-2 text-sm hover:bg-black/5" href={c.href}>
+            View details
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+</SiteLayout>

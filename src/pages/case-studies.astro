@@ -1,0 +1,46 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const studies = [
+  {
+    title: "Release process overhaul",
+    result: "Reduced deployment time and increased reliability",
+    bullets: ["CI/CD pipeline improvements", "Observability baseline", "Release checklist + runbooks"],
+  },
+  {
+    title: "Architecture review + migration plan",
+    result: "Lowered risk and improved scalability",
+    bullets: ["System mapping", "Data-flow review", "Step-by-step migration roadmap"],
+  },
+  {
+    title: "Cloud cost optimization",
+    result: "Meaningful cost reduction without performance loss",
+    bullets: ["Usage analysis", "Right-sizing", "Caching + infra changes"],
+  },
+];
+---
+
+<SiteLayout title="Case Studies — Your Consultancy">
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <h1 class="text-4xl font-bold">Case Studies</h1>
+    <p class="mt-3 max-w-3xl opacity-80">
+      Examples of outcomes we typically deliver. Replace these with your real stories.
+    </p>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {studies.map((s) => (
+        <div class="rounded-3xl border border-black/10 p-6">
+          <div class="text-xl font-semibold">{s.title}</div>
+          <div class="mt-2 text-sm opacity-80">{s.result}</div>
+          <ul class="mt-4 list-disc pl-5 text-sm opacity-80">
+            {s.bullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <a class="mt-10 inline-block rounded-xl bg-black px-5 py-3 text-white hover:opacity-90" href="/contact">
+      Discuss your project
+    </a>
+  </section>
+</SiteLayout>

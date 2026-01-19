@@ -1,0 +1,25 @@
+---
+import { HOME } from "../../data/site";
+const w = HOME.whyChoose;
+---
+
+<section class="mx-auto max-w-6xl px-6 py-12">
+  <div class="grid gap-10 lg:grid-cols-3 lg:items-start">
+    <div>
+      <h2 class="text-3xl font-bold">{w.title}</h2>
+      <p class="mt-2 opacity-80">{w.subtitle}</p>
+      <a class="mt-6 inline-block rounded-xl bg-black px-5 py-3 text-white hover:opacity-90" href={w.cta.href}>
+        {w.cta.label}
+      </a>
+    </div>
+
+    <div class="lg:col-span-2 grid gap-6 md:grid-cols-2">
+      {w.items.map((i) => (
+        <div class="rounded-3xl border border-black/10 p-6">
+          <div class="text-lg font-semibold">{i.title}</div>
+          <div class="mt-2 text-sm opacity-80">{i.body}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
